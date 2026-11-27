@@ -1,0 +1,1161 @@
+{
+  "owners": [
+    {
+      "id": "own-01",
+      "name": "Priya Nair",
+      "team": "Payments",
+      "email": "priya.nair@example.com"
+    },
+    {
+      "id": "own-02",
+      "name": "Daniel Kim",
+      "team": "Identity",
+      "email": "daniel.kim@example.com"
+    },
+    {
+      "id": "own-03",
+      "name": "Sofia Reyes",
+      "team": "Platform",
+      "email": "sofia.reyes@example.com"
+    },
+    {
+      "id": "own-04",
+      "name": "Arjun Mehta",
+      "team": "Data",
+      "email": "arjun.mehta@example.com"
+    },
+    {
+      "id": "own-05",
+      "name": "Lena Fischer",
+      "team": "Checkout",
+      "email": "lena.fischer@example.com"
+    },
+    {
+      "id": "own-06",
+      "name": "Omar Haddad",
+      "team": "Risk",
+      "email": "omar.haddad@example.com"
+    },
+    {
+      "id": "own-07",
+      "name": "Grace Liu",
+      "team": "Mobile",
+      "email": "grace.liu@example.com"
+    },
+    {
+      "id": "own-08",
+      "name": "Tom Becker",
+      "team": "Support",
+      "email": "tom.becker@example.com"
+    }
+  ],
+  "identities": [
+    {
+      "id": "nhi-001",
+      "type": "certificate",
+      "name": "payments-api.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-06-02",
+      "last_used_at": "2026-11-20",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-01",
+      "expires_at": "2027-06-02",
+      "detail": {
+        "cn": "payments-api.internal.example.com",
+        "san": [
+          "payments-api.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-002",
+      "type": "certificate",
+      "name": "checkout.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-05-14",
+      "last_used_at": "2026-11-21",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-05",
+      "expires_at": "2027-05-14",
+      "detail": {
+        "cn": "checkout.internal.example.com",
+        "san": [
+          "checkout.internal.example.com",
+          "checkout-2.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-003",
+      "type": "certificate",
+      "name": "idp-sso.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-03-01",
+      "last_used_at": "2026-11-22",
+      "privilege_level": "critical",
+      "status": "owned",
+      "owner_id": "own-02",
+      "expires_at": "2027-03-01",
+      "detail": {
+        "cn": "idp-sso.internal.example.com",
+        "san": [
+          "idp-sso.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "ECDSA-P256"
+      }
+    },
+    {
+      "id": "nhi-004",
+      "type": "certificate",
+      "name": "warehouse-etl.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-08-19",
+      "last_used_at": "2026-11-18",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-04",
+      "expires_at": "2027-08-19",
+      "detail": {
+        "cn": "warehouse-etl.internal.example.com",
+        "san": [
+          "warehouse-etl.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-005",
+      "type": "certificate",
+      "name": "risk-scoring.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-09-30",
+      "last_used_at": "2026-11-15",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-06",
+      "expires_at": "2027-09-30",
+      "detail": {
+        "cn": "risk-scoring.internal.example.com",
+        "san": [
+          "risk-scoring.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-006",
+      "type": "certificate",
+      "name": "mobile-api.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-07-11",
+      "last_used_at": "2026-11-21",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-07",
+      "expires_at": "2027-07-11",
+      "detail": {
+        "cn": "mobile-api.internal.example.com",
+        "san": [
+          "mobile-api.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-007",
+      "type": "certificate",
+      "name": "support-portal.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-04-22",
+      "last_used_at": "2026-11-10",
+      "privilege_level": "low",
+      "status": "owned",
+      "owner_id": "own-08",
+      "expires_at": "2027-04-22",
+      "detail": {
+        "cn": "support-portal.internal.example.com",
+        "san": [
+          "support-portal.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-008",
+      "type": "certificate",
+      "name": "legacy-billing.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2024-02-08",
+      "last_used_at": "2026-10-02",
+      "privilege_level": "high",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": "2026-12-04",
+      "detail": {
+        "cn": "legacy-billing.internal.example.com",
+        "san": [
+          "legacy-billing.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-009",
+      "type": "certificate",
+      "name": "old-vpn-gateway.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2023-11-17",
+      "last_used_at": null,
+      "privilege_level": "critical",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": "2026-12-19",
+      "detail": {
+        "cn": "old-vpn-gateway.internal.example.com",
+        "san": [
+          "old-vpn-gateway.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-010",
+      "type": "certificate",
+      "name": "staging-metrics.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-01-25",
+      "last_used_at": "2026-08-30",
+      "privilege_level": "low",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": "2027-01-25",
+      "detail": {
+        "cn": "staging-metrics.internal.example.com",
+        "san": [
+          "staging-metrics.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-011",
+      "type": "certificate",
+      "name": "kafka-broker-03.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2024-09-05",
+      "last_used_at": "2026-11-19",
+      "privilege_level": "medium",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": "2027-09-05",
+      "detail": {
+        "cn": "kafka-broker-03.internal.example.com",
+        "san": [
+          "kafka-broker-03.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-012",
+      "type": "certificate",
+      "name": "unknown-host-10-4-22-18.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2024-05-16",
+      "last_used_at": "2026-11-01",
+      "privilege_level": "high",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": "2027-05-16",
+      "detail": {
+        "cn": "unknown-host-10-4-22-18.internal.example.com",
+        "san": [
+          "unknown-host-10-4-22-18.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-013",
+      "type": "certificate",
+      "name": "platform-ingress.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-10-03",
+      "last_used_at": "2026-11-22",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-03",
+      "expires_at": "2027-10-03",
+      "detail": {
+        "cn": "platform-ingress.internal.example.com",
+        "san": [
+          "platform-ingress.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "ECDSA-P256"
+      }
+    },
+    {
+      "id": "nhi-014",
+      "type": "certificate",
+      "name": "data-lake-gw.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-02-27",
+      "last_used_at": "2026-11-17",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-04",
+      "expires_at": "2027-02-27",
+      "detail": {
+        "cn": "data-lake-gw.internal.example.com",
+        "san": [
+          "data-lake-gw.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-015",
+      "type": "certificate",
+      "name": "ci-runner-07.internal.example.com",
+      "source": "tls-scan",
+      "created_at": "2025-12-01",
+      "last_used_at": "2026-11-05",
+      "privilege_level": "medium",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": "2027-12-01",
+      "detail": {
+        "cn": "ci-runner-07.internal.example.com",
+        "san": [
+          "ci-runner-07.internal.example.com"
+        ],
+        "issuer": "Example Internal CA",
+        "key_type": "RSA-2048"
+      }
+    },
+    {
+      "id": "nhi-016",
+      "type": "service_account",
+      "name": "svc-payments-settlements",
+      "source": "aws-iam",
+      "created_at": "2024-06-10",
+      "last_used_at": "2026-11-22",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-01",
+      "expires_at": null,
+      "detail": {
+        "arn": "arn:aws:iam::123456789012:user/svc-payments-settlements",
+        "tags": {
+          "team": "payments",
+          "app": "settlements"
+        }
+      }
+    },
+    {
+      "id": "nhi-017",
+      "type": "service_account",
+      "name": "svc-checkout-orders",
+      "source": "aws-iam",
+      "created_at": "2024-08-01",
+      "last_used_at": "2026-11-22",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-05",
+      "expires_at": null,
+      "detail": {
+        "arn": "arn:aws:iam::123456789012:user/svc-checkout-orders",
+        "tags": {
+          "team": "checkout",
+          "app": "orders"
+        }
+      }
+    },
+    {
+      "id": "nhi-018",
+      "type": "service_account",
+      "name": "svc-identity-sync",
+      "source": "aws-iam",
+      "created_at": "2024-03-15",
+      "last_used_at": "2026-11-21",
+      "privilege_level": "critical",
+      "status": "owned",
+      "owner_id": "own-02",
+      "expires_at": null,
+      "detail": {
+        "arn": "arn:aws:iam::123456789012:user/svc-identity-sync",
+        "tags": {
+          "team": "identity",
+          "app": "sync"
+        }
+      }
+    },
+    {
+      "id": "nhi-019",
+      "type": "service_account",
+      "name": "svc-data-pipeline",
+      "source": "k8s",
+      "created_at": "2025-01-20",
+      "last_used_at": "2026-11-20",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-04",
+      "expires_at": null,
+      "detail": {
+        "namespace": "data",
+        "service_account": "data-pipeline",
+        "cluster": "prod-us"
+      }
+    },
+    {
+      "id": "nhi-020",
+      "type": "service_account",
+      "name": "svc-platform-deploy",
+      "source": "k8s",
+      "created_at": "2024-11-02",
+      "last_used_at": "2026-11-22",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-03",
+      "expires_at": null,
+      "detail": {
+        "namespace": "platform",
+        "service_account": "deploy",
+        "cluster": "prod-us"
+      }
+    },
+    {
+      "id": "nhi-021",
+      "type": "service_account",
+      "name": "svc-risk-features",
+      "source": "aws-iam",
+      "created_at": "2025-04-14",
+      "last_used_at": "2026-11-16",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-06",
+      "expires_at": null,
+      "detail": {
+        "arn": "arn:aws:iam::123456789012:user/svc-risk-features",
+        "tags": {
+          "team": "risk",
+          "app": "features"
+        }
+      }
+    },
+    {
+      "id": "nhi-022",
+      "type": "service_account",
+      "name": "svc-mobile-push",
+      "source": "aws-iam",
+      "created_at": "2025-09-09",
+      "last_used_at": "2026-11-19",
+      "privilege_level": "low",
+      "status": "owned",
+      "owner_id": "own-07",
+      "expires_at": null,
+      "detail": {
+        "arn": "arn:aws:iam::123456789012:user/svc-mobile-push",
+        "tags": {
+          "team": "mobile",
+          "app": "push"
+        }
+      }
+    },
+    {
+      "id": "nhi-023",
+      "type": "service_account",
+      "name": "svc-legacy-reports",
+      "source": "aws-iam",
+      "created_at": "2023-08-21",
+      "last_used_at": "2026-09-14",
+      "privilege_level": "medium",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "arn": "arn:aws:iam::123456789012:user/svc-legacy-reports",
+        "tags": {}
+      }
+    },
+    {
+      "id": "nhi-024",
+      "type": "service_account",
+      "name": "svc-batch-nightly",
+      "source": "k8s",
+      "created_at": "2024-01-30",
+      "last_used_at": null,
+      "privilege_level": "medium",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "namespace": "batch",
+        "service_account": "nightly",
+        "cluster": "prod-us"
+      }
+    },
+    {
+      "id": "nhi-025",
+      "type": "service_account",
+      "name": "svc-temp-migration-2024",
+      "source": "aws-iam",
+      "created_at": "2024-05-02",
+      "last_used_at": "2026-02-11",
+      "privilege_level": "high",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "arn": "arn:aws:iam::123456789012:user/svc-temp-migration-2024",
+        "tags": {}
+      }
+    },
+    {
+      "id": "nhi-026",
+      "type": "service_account",
+      "name": "svc-support-exports",
+      "source": "k8s",
+      "created_at": "2025-06-18",
+      "last_used_at": "2026-11-08",
+      "privilege_level": "low",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "namespace": "support",
+        "service_account": "exports",
+        "cluster": "prod-us"
+      }
+    },
+    {
+      "id": "nhi-027",
+      "type": "service_account",
+      "name": "svc-qa-loadtest",
+      "source": "k8s",
+      "created_at": "2025-03-08",
+      "last_used_at": null,
+      "privilege_level": "low",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "namespace": "qa",
+        "service_account": "loadtest",
+        "cluster": "staging"
+      }
+    },
+    {
+      "id": "nhi-028",
+      "type": "api_key",
+      "name": "key-stripe-prod",
+      "source": "aws-iam",
+      "created_at": "2024-07-01",
+      "last_used_at": "2026-11-22",
+      "privilege_level": "critical",
+      "status": "owned",
+      "owner_id": "own-01",
+      "expires_at": null,
+      "detail": {
+        "scope": "payments:charge, payments:refund",
+        "last_rotated": "2026-08-01"
+      }
+    },
+    {
+      "id": "nhi-029",
+      "type": "api_key",
+      "name": "key-sendgrid-marketing",
+      "source": "aws-iam",
+      "created_at": "2025-02-10",
+      "last_used_at": "2026-11-20",
+      "privilege_level": "low",
+      "status": "owned",
+      "owner_id": "own-08",
+      "expires_at": null,
+      "detail": {
+        "scope": "email:send",
+        "last_rotated": "2026-10-15"
+      }
+    },
+    {
+      "id": "nhi-030",
+      "type": "api_key",
+      "name": "key-datadog-ingest",
+      "source": "aws-iam",
+      "created_at": "2024-12-05",
+      "last_used_at": "2026-11-22",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-03",
+      "expires_at": null,
+      "detail": {
+        "scope": "metrics:write",
+        "last_rotated": "2026-09-01"
+      }
+    },
+    {
+      "id": "nhi-031",
+      "type": "api_key",
+      "name": "key-snowflake-etl",
+      "source": "aws-iam",
+      "created_at": "2025-05-23",
+      "last_used_at": "2026-11-21",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-04",
+      "expires_at": null,
+      "detail": {
+        "scope": "warehouse:read, warehouse:write",
+        "last_rotated": "2026-07-20"
+      }
+    },
+    {
+      "id": "nhi-032",
+      "type": "api_key",
+      "name": "key-twilio-verify",
+      "source": "aws-iam",
+      "created_at": "2025-08-30",
+      "last_used_at": "2026-11-18",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-02",
+      "expires_at": null,
+      "detail": {
+        "scope": "sms:send",
+        "last_rotated": "2026-10-02"
+      }
+    },
+    {
+      "id": "nhi-033",
+      "type": "api_key",
+      "name": "key-openai-summaries",
+      "source": "aws-iam",
+      "created_at": "2026-01-12",
+      "last_used_at": "2026-11-19",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-06",
+      "expires_at": null,
+      "detail": {
+        "scope": "llm:complete",
+        "last_rotated": "2026-10-28"
+      }
+    },
+    {
+      "id": "nhi-034",
+      "type": "api_key",
+      "name": "key-legacy-erp-sync",
+      "source": "aws-iam",
+      "created_at": "2023-10-19",
+      "last_used_at": "2026-10-27",
+      "privilege_level": "high",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "scope": "erp:read, erp:write",
+        "last_rotated": "2024-03-11"
+      }
+    },
+    {
+      "id": "nhi-035",
+      "type": "api_key",
+      "name": "key-unknown-webhook",
+      "source": "aws-iam",
+      "created_at": "2024-04-26",
+      "last_used_at": "2026-11-03",
+      "privilege_level": "high",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "scope": "webhooks:receive",
+        "last_rotated": "2024-04-26"
+      }
+    },
+    {
+      "id": "nhi-036",
+      "type": "api_key",
+      "name": "key-old-mapbox",
+      "source": "aws-iam",
+      "created_at": "2023-06-14",
+      "last_used_at": null,
+      "privilege_level": "low",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "scope": "maps:read",
+        "last_rotated": "2023-06-14"
+      }
+    },
+    {
+      "id": "nhi-037",
+      "type": "api_key",
+      "name": "key-partner-feed-x",
+      "source": "aws-iam",
+      "created_at": "2025-11-02",
+      "last_used_at": "2026-11-12",
+      "privilege_level": "medium",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "scope": "feed:read",
+        "last_rotated": "2025-11-02"
+      }
+    },
+    {
+      "id": "nhi-038",
+      "type": "api_key",
+      "name": "key-analytics-export",
+      "source": "aws-iam",
+      "created_at": "2024-09-17",
+      "last_used_at": "2026-08-22",
+      "privilege_level": "low",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "scope": "analytics:export",
+        "last_rotated": "2025-01-09"
+      }
+    },
+    {
+      "id": "nhi-039",
+      "type": "api_key",
+      "name": "key-checkout-fraud",
+      "source": "aws-iam",
+      "created_at": "2025-03-19",
+      "last_used_at": "2026-11-21",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-05",
+      "expires_at": null,
+      "detail": {
+        "scope": "fraud:score",
+        "last_rotated": "2026-09-25"
+      }
+    },
+    {
+      "id": "nhi-040",
+      "type": "agent",
+      "name": "agent-refund-helper",
+      "source": "agent-registry",
+      "created_at": "2026-02-03",
+      "last_used_at": "2026-11-22",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-08",
+      "expires_at": null,
+      "detail": {
+        "model": "claude-sonnet",
+        "tools": [
+          "refunds.read",
+          "refunds.create"
+        ],
+        "human_owner_team": "support"
+      }
+    },
+    {
+      "id": "nhi-041",
+      "type": "agent",
+      "name": "agent-triage-inbox",
+      "source": "agent-registry",
+      "created_at": "2026-03-11",
+      "last_used_at": "2026-11-21",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-08",
+      "expires_at": null,
+      "detail": {
+        "model": "claude-sonnet",
+        "tools": [
+          "tickets.read",
+          "tickets.tag"
+        ],
+        "human_owner_team": "support"
+      }
+    },
+    {
+      "id": "nhi-042",
+      "type": "agent",
+      "name": "agent-code-review",
+      "source": "agent-registry",
+      "created_at": "2026-04-25",
+      "last_used_at": "2026-11-20",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-03",
+      "expires_at": null,
+      "detail": {
+        "model": "claude-sonnet",
+        "tools": [
+          "repos.read",
+          "pr.comment"
+        ],
+        "human_owner_team": "platform"
+      }
+    },
+    {
+      "id": "nhi-043",
+      "type": "agent",
+      "name": "agent-data-analyst",
+      "source": "agent-registry",
+      "created_at": "2026-05-30",
+      "last_used_at": "2026-11-19",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-04",
+      "expires_at": null,
+      "detail": {
+        "model": "claude-sonnet",
+        "tools": [
+          "warehouse.query"
+        ],
+        "human_owner_team": "data"
+      }
+    },
+    {
+      "id": "nhi-044",
+      "type": "agent",
+      "name": "agent-oncall-summary",
+      "source": "agent-registry",
+      "created_at": "2026-06-14",
+      "last_used_at": "2026-11-18",
+      "privilege_level": "low",
+      "status": "owned",
+      "owner_id": "own-03",
+      "expires_at": null,
+      "detail": {
+        "model": "claude-haiku",
+        "tools": [
+          "incidents.read"
+        ],
+        "human_owner_team": "platform"
+      }
+    },
+    {
+      "id": "nhi-045",
+      "type": "agent",
+      "name": "agent-fraud-queue",
+      "source": "agent-registry",
+      "created_at": "2026-07-22",
+      "last_used_at": "2026-11-22",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-06",
+      "expires_at": null,
+      "detail": {
+        "model": "claude-sonnet",
+        "tools": [
+          "fraud.read",
+          "fraud.flag"
+        ],
+        "human_owner_team": "risk"
+      }
+    },
+    {
+      "id": "nhi-046",
+      "type": "agent",
+      "name": "agent-docs-writer",
+      "source": "agent-registry",
+      "created_at": "2026-08-09",
+      "last_used_at": "2026-11-15",
+      "privilege_level": "low",
+      "status": "owned",
+      "owner_id": "own-02",
+      "expires_at": null,
+      "detail": {
+        "model": "claude-haiku",
+        "tools": [
+          "docs.write"
+        ],
+        "human_owner_team": "identity"
+      }
+    },
+    {
+      "id": "nhi-047",
+      "type": "agent",
+      "name": "agent-experiment-x",
+      "source": "agent-registry",
+      "created_at": "2026-09-01",
+      "last_used_at": "2026-11-04",
+      "privilege_level": "high",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "model": "claude-sonnet",
+        "tools": [
+          "warehouse.query",
+          "warehouse.write"
+        ],
+        "human_owner_team": null
+      }
+    },
+    {
+      "id": "nhi-048",
+      "type": "agent",
+      "name": "agent-slack-helper",
+      "source": "agent-registry",
+      "created_at": "2026-09-19",
+      "last_used_at": null,
+      "privilege_level": "medium",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "model": "claude-haiku",
+        "tools": [
+          "slack.post"
+        ],
+        "human_owner_team": null
+      }
+    },
+    {
+      "id": "nhi-049",
+      "type": "agent",
+      "name": "agent-procurement-bot",
+      "source": "agent-registry",
+      "created_at": "2026-10-05",
+      "last_used_at": "2026-10-28",
+      "privilege_level": "high",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "model": "claude-sonnet",
+        "tools": [
+          "vendors.read",
+          "po.create"
+        ],
+        "human_owner_team": null
+      }
+    },
+    {
+      "id": "nhi-050",
+      "type": "agent",
+      "name": "agent-legacy-chat",
+      "source": "agent-registry",
+      "created_at": "2025-12-12",
+      "last_used_at": "2026-07-30",
+      "privilege_level": "medium",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "model": "claude-haiku",
+        "tools": [
+          "chat.reply"
+        ],
+        "human_owner_team": null
+      }
+    },
+    {
+      "id": "nhi-051",
+      "type": "mcp_server",
+      "name": "mcp-payments-tools",
+      "source": "agent-registry",
+      "created_at": "2026-03-02",
+      "last_used_at": "2026-11-22",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-01",
+      "expires_at": null,
+      "detail": {
+        "tools": [
+          "charge",
+          "refund",
+          "payout"
+        ],
+        "transport": "streamable-http"
+      }
+    },
+    {
+      "id": "nhi-052",
+      "type": "mcp_server",
+      "name": "mcp-warehouse-tools",
+      "source": "agent-registry",
+      "created_at": "2026-04-16",
+      "last_used_at": "2026-11-21",
+      "privilege_level": "high",
+      "status": "owned",
+      "owner_id": "own-04",
+      "expires_at": null,
+      "detail": {
+        "tools": [
+          "query",
+          "schema"
+        ],
+        "transport": "streamable-http"
+      }
+    },
+    {
+      "id": "nhi-053",
+      "type": "mcp_server",
+      "name": "mcp-github-tools",
+      "source": "agent-registry",
+      "created_at": "2026-05-08",
+      "last_used_at": "2026-11-20",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-03",
+      "expires_at": null,
+      "detail": {
+        "tools": [
+          "repo.read",
+          "pr.create"
+        ],
+        "transport": "stdio"
+      }
+    },
+    {
+      "id": "nhi-054",
+      "type": "mcp_server",
+      "name": "mcp-slack-tools",
+      "source": "agent-registry",
+      "created_at": "2026-06-27",
+      "last_used_at": "2026-11-19",
+      "privilege_level": "low",
+      "status": "owned",
+      "owner_id": "own-08",
+      "expires_at": null,
+      "detail": {
+        "tools": [
+          "channel.post"
+        ],
+        "transport": "streamable-http"
+      }
+    },
+    {
+      "id": "nhi-055",
+      "type": "mcp_server",
+      "name": "mcp-risk-tools",
+      "source": "agent-registry",
+      "created_at": "2026-07-15",
+      "last_used_at": "2026-11-18",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-06",
+      "expires_at": null,
+      "detail": {
+        "tools": [
+          "score.read"
+        ],
+        "transport": "streamable-http"
+      }
+    },
+    {
+      "id": "nhi-056",
+      "type": "mcp_server",
+      "name": "mcp-crm-tools",
+      "source": "agent-registry",
+      "created_at": "2026-08-21",
+      "last_used_at": "2026-11-17",
+      "privilege_level": "medium",
+      "status": "owned",
+      "owner_id": "own-05",
+      "expires_at": null,
+      "detail": {
+        "tools": [
+          "customer.read",
+          "order.read"
+        ],
+        "transport": "streamable-http"
+      }
+    },
+    {
+      "id": "nhi-057",
+      "type": "mcp_server",
+      "name": "mcp-orphan-1",
+      "source": "agent-registry",
+      "created_at": "2026-09-12",
+      "last_used_at": "2026-11-02",
+      "privilege_level": "high",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "tools": [
+          "db.write",
+          "db.delete"
+        ],
+        "transport": "streamable-http"
+      }
+    },
+    {
+      "id": "nhi-058",
+      "type": "mcp_server",
+      "name": "mcp-orphan-2",
+      "source": "agent-registry",
+      "created_at": "2026-10-01",
+      "last_used_at": null,
+      "privilege_level": "medium",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "tools": [
+          "files.read"
+        ],
+        "transport": "stdio"
+      }
+    },
+    {
+      "id": "nhi-059",
+      "type": "mcp_server",
+      "name": "mcp-orphan-3",
+      "source": "agent-registry",
+      "created_at": "2026-10-19",
+      "last_used_at": "2026-10-30",
+      "privilege_level": "low",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "tools": [
+          "search.web"
+        ],
+        "transport": "stdio"
+      }
+    },
+    {
+      "id": "nhi-060",
+      "type": "mcp_server",
+      "name": "mcp-orphan-4",
+      "source": "agent-registry",
+      "created_at": "2026-10-26",
+      "last_used_at": "2026-11-06",
+      "privilege_level": "critical",
+      "status": "orphan",
+      "owner_id": null,
+      "expires_at": null,
+      "detail": {
+        "tools": [
+          "secrets.read",
+          "deploy.run"
+        ],
+        "transport": "streamable-http"
+      }
+    }
+  ]
+}

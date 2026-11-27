@@ -1,0 +1,86 @@
+
+<!doctype html><html><head><meta charset="utf-8">
+<title>Provenance — unknown-host-10-4-22-18.internal.example.com</title><style>
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1100px;
+       padding: 0 1rem; color: #1a1a1a; }
+h1 { font-size: 1.5rem; } h2 { margin-top: 2rem; }
+.cards { display: flex; gap: 1rem; flex-wrap: wrap; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.25rem; }
+.card .n { font-size: 1.8rem; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+th, td { border: 1px solid #ddd; padding: 0.45rem 0.6rem; text-align: left;
+         vertical-align: top; font-size: 0.92rem; }
+th { background: #f5f5f5; }
+.flag { display: inline-block; background: #fde8e8; color: #8a1f1f;
+        border-radius: 4px; padding: 0 0.35rem; margin: 0.1rem 0;
+        font-size: 0.8rem; }
+.evidence { margin: 0.2rem 0 0 1rem; padding: 0; font-size: 0.85rem; color: #444; }
+input[type=text] { width: 9rem; }
+button { cursor: pointer; }
+.muted { color: #666; font-size: 0.88rem; }
+.notice { border: 1px solid #b7d8b7; background: #eef7ee; border-radius: 8px;
+          padding: 0.7rem 1rem; margin: 1rem 0; }
+.ct { display: inline-block; background: #e8eefc; color: #1f3a8a;
+      border-radius: 4px; padding: 0 0.35rem; font-size: 0.8rem; }
+.warn { border: 1px solid #e3c878; background: #fdf6e0; border-radius: 8px;
+        padding: 0.7rem 1rem; margin: 1rem 0; }
+.step { border: 1px solid #ddd; border-radius: 8px; padding: 0.8rem 1rem;
+        margin: 0.6rem 0; }
+.step h3 { margin: 0 0 0.3rem 0; font-size: 1.02rem; }
+.status { display: inline-block; background: #eef0f3; color: #333;
+          border-radius: 4px; padding: 0 0.35rem; font-size: 0.8rem; }
+</style></head><body>
+<p><a href="/">← back to dashboard</a></p>
+<h1>Provenance — unknown-host-10-4-22-18.internal.example.com</h1>
+<p class="muted">certificate · status: orphan · privilege:
+high · source: tls-scan · created:
+2024-05-16 · last used: 2026-11-01
+ · expires: 2027-05-16</p>
+
+<p><strong>Verdict:</strong> CA-issued — check the CA requester and Venafi history</p>
+
+<div class="warn"><strong>No accountable owner is proven for this
+identity.</strong> No owner is named here because no record backs one
+yet. The chain below shows what is known, which lookup is still owed,
+and the open next action — the attestation step.</div>
+
+<h2>Proof chain</h2>
+
+<div class="step">
+  <h3>Step 1 — The certificate
+      <span class="muted">(certificate)</span>
+      <span class="status">recorded</span></h3>
+  <p style="margin:0.2rem 0">Cert &#39;unknown-host-10-4-22-18.internal.example.com&#39; — issuer &#39;Example Internal CA&#39;, serial None, created None, expires 2027-05-16. CA-issued: an issuance record exists somewhere. SANs: unknown-host-10-4-22-18.internal.example.com.</p>
+  <p class="muted" style="margin:0.2rem 0">source: TLS handshake (scanner)
+  </p>
+</div>
+
+<div class="step">
+  <h3>Step 2 — Port fingerprint
+      <span class="muted">(port_fingerprint)</span>
+      <span class="status">pending</span></h3>
+  <p style="margin:0.2rem 0">Not fingerprinted yet — run POST /discovery/fingerprint on this host:port to learn the port, the service behind it, and whether the cert is self-signed.</p>
+  <p class="muted" style="margin:0.2rem 0">source: fingerprint layer — pending
+  </p>
+</div>
+
+<div class="step">
+  <h3>Step 3 — Issuance records
+      <span class="muted">(issuance_records)</span>
+      <span class="status">lookup still owed</span></h3>
+  <p style="margin:0.2rem 0">Check the CA database by serial number for the CSR requester account, and Venafi history for who requested and approved this cert. Either record names the creator with proof. Neither record has been checked yet — these are the two lookups to run.</p>
+  <p class="muted" style="margin:0.2rem 0">source: CA database + Venafi history
+  </p>
+</div>
+
+<div class="step">
+  <h3>Step 4 — Attestation
+      <span class="muted">(attestation)</span>
+      <span class="status">open — next action</span></h3>
+  <p style="margin:0.2rem 0">Accountable owner: the server&#39;s support group (from the CMDB) — not yet looked up, so not named here. Send them this evidence pack with a deadline. Three exits: replace with a managed certificate, retire the certificate, accept the risk in writing. Silence escalates to their manager. The last mile is a 5-minute check on the box (netsh http show sslcert, matched by thumbprint) — the only step no outside tool can do.</p>
+  <p class="muted" style="margin:0.2rem 0">source: attestation flow
+  </p>
+</div>
+
+<p class="muted">No owner is invented here. A chain step with no evidence says so, and the attestation names the accountable group only when a real record backs it.</p>
+</body></html>

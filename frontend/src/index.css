@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: #050505;
+  color: #f5f5f5;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input { font: inherit; }
+button:focus-visible, input:focus-visible { outline: 1px solid #f5f5f5; outline-offset: 3px; }
+::selection { background: #f5f5f5; color: #050505; }
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fade-in-up .4s cubic-bezier(.22,1,.36,1) both; }
+
+@keyframes pulse-soft {
+  0%,100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+.animate-pulse-soft { animation: pulse-soft 2.2s ease-in-out infinite; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #414141; }
+
+.screenshot-grid {
+  background-image: radial-gradient(#292929 1px, transparent 1px);
+  background-size: 18px 18px;
+}

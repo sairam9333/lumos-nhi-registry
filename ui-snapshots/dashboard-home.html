@@ -1,0 +1,581 @@
+
+<!doctype html><html><head><meta charset="utf-8">
+<title>NHI Registry</title><style>
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1100px;
+       padding: 0 1rem; color: #1a1a1a; }
+h1 { font-size: 1.5rem; } h2 { margin-top: 2rem; }
+.cards { display: flex; gap: 1rem; flex-wrap: wrap; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.25rem; }
+.card .n { font-size: 1.8rem; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+th, td { border: 1px solid #ddd; padding: 0.45rem 0.6rem; text-align: left;
+         vertical-align: top; font-size: 0.92rem; }
+th { background: #f5f5f5; }
+.flag { display: inline-block; background: #fde8e8; color: #8a1f1f;
+        border-radius: 4px; padding: 0 0.35rem; margin: 0.1rem 0;
+        font-size: 0.8rem; }
+.evidence { margin: 0.2rem 0 0 1rem; padding: 0; font-size: 0.85rem; color: #444; }
+input[type=text] { width: 9rem; }
+button { cursor: pointer; }
+.muted { color: #666; font-size: 0.88rem; }
+.notice { border: 1px solid #b7d8b7; background: #eef7ee; border-radius: 8px;
+          padding: 0.7rem 1rem; margin: 1rem 0; }
+.ct { display: inline-block; background: #e8eefc; color: #1f3a8a;
+      border-radius: 4px; padding: 0 0.35rem; font-size: 0.8rem; }
+.warn { border: 1px solid #e3c878; background: #fdf6e0; border-radius: 8px;
+        padding: 0.7rem 1rem; margin: 1rem 0; }
+.step { border: 1px solid #ddd; border-radius: 8px; padding: 0.8rem 1rem;
+        margin: 0.6rem 0; }
+.step h3 { margin: 0 0 0.3rem 0; font-size: 1.02rem; }
+.status { display: inline-block; background: #eef0f3; color: #333;
+          border-radius: 4px; padding: 0 0.35rem; font-size: 0.8rem; }
+</style></head><body>
+<h1>NHI Registry — non-human identity governance</h1>
+
+<div class="cards">
+  <div class="card"><div class="n">60</div>identities</div>
+  <div class="card"><div class="n">24</div>orphaned</div>
+  <div class="card"><div class="n">36</div>owned</div>
+  
+  <div class="card"><div class="n">11</div>agent</div>
+  
+  <div class="card"><div class="n">12</div>api_key</div>
+  
+  <div class="card"><div class="n">15</div>certificate</div>
+  
+  <div class="card"><div class="n">10</div>mcp_server</div>
+  
+  <div class="card"><div class="n">12</div>service_account</div>
+  
+</div>
+
+<h2>Import real certificates</h2>
+<p class="muted">Pull a domain's real certificates from the public
+Certificate Transparency logs (via CertSpotter). They arrive as orphans —
+the logs prove a cert exists, never who owns it.</p>
+<form method="post" action="/dashboard/import-certspotter">
+  <input type="text" name="domain" placeholder="github.com" required
+         style="width:14rem">
+  <button type="submit">Import certificates</button>
+</form>
+
+<h2>Orphan queue (24)</h2>
+<table>
+<tr><th>Identity</th><th>Privilege</th><th>Created (age)</th><th>Risk flags</th>
+    <th>Suggested owner</th><th>Action</th></tr>
+
+<tr>
+  <td><strong>legacy-billing.internal.example.com</strong><br><span class="muted">certificate · tls-scan</span>
+  
+  <br><a href="/dashboard/provenance/nhi-008">provenance</a></td>
+  <td>high</td>
+  <td>2024-02-08<br><span class="muted">1018 days</span></td>
+  <td><span class="flag">orphan-high-privilege</span> <span class="flag">cert-expires-in-12d</span> <span class="flag">orphan-for-1018d</span> </td>
+  <td>
+  
+    <strong>Priya Nair</strong> (Payments)<br>
+    confidence 92/100 · rule: san_app_map
+    <ul class="evidence"><li>SAN legacy-billing.internal.example.com names app keyword &#39;billing&#39;</li><li>app-owner map: &#39;billing&#39; -&gt; payments team</li></ul>
+  
+  </td>
+  <td>
+  
+    <form method="post" action="/dashboard/assign">
+      <input type="hidden" name="identity_id" value="nhi-008">
+      <input type="hidden" name="owner_id" value="own-01">
+      <input type="text" name="approved_by" placeholder="your name" required>
+      <button type="submit">Approve</button>
+    </form>
+    <form method="post" action="/dashboard/reject" style="margin-top:0.3rem">
+      <input type="hidden" name="identity_id" value="nhi-008">
+      <input type="hidden" name="owner_id" value="own-01">
+      <input type="text" name="rejected_by" placeholder="your name" required>
+      <button type="submit">Reject</button>
+    </form>
+  
+  </td>
+</tr>
+
+<tr>
+  <td><strong>old-vpn-gateway.internal.example.com</strong><br><span class="muted">certificate · tls-scan</span>
+  
+  <br><a href="/dashboard/provenance/nhi-009">provenance</a></td>
+  <td>critical</td>
+  <td>2023-11-17<br><span class="muted">1101 days</span></td>
+  <td><span class="flag">orphan-high-privilege</span> <span class="flag">never-used</span> <span class="flag">cert-expires-in-27d</span> <span class="flag">orphan-for-1101d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>staging-metrics.internal.example.com</strong><br><span class="muted">certificate · tls-scan</span>
+  
+  <br><a href="/dashboard/provenance/nhi-010">provenance</a></td>
+  <td>low</td>
+  <td>2025-01-25<br><span class="muted">666 days</span></td>
+  <td><span class="flag">orphan-for-666d</span> </td>
+  <td>
+  
+    <strong>Sofia Reyes</strong> (Platform)<br>
+    confidence 92/100 · rule: san_app_map
+    <ul class="evidence"><li>SAN staging-metrics.internal.example.com names app keyword &#39;metrics&#39;</li><li>app-owner map: &#39;metrics&#39; -&gt; platform team</li></ul>
+  
+  </td>
+  <td>
+  
+    <form method="post" action="/dashboard/assign">
+      <input type="hidden" name="identity_id" value="nhi-010">
+      <input type="hidden" name="owner_id" value="own-03">
+      <input type="text" name="approved_by" placeholder="your name" required>
+      <button type="submit">Approve</button>
+    </form>
+    <form method="post" action="/dashboard/reject" style="margin-top:0.3rem">
+      <input type="hidden" name="identity_id" value="nhi-010">
+      <input type="hidden" name="owner_id" value="own-03">
+      <input type="text" name="rejected_by" placeholder="your name" required>
+      <button type="submit">Reject</button>
+    </form>
+  
+  </td>
+</tr>
+
+<tr>
+  <td><strong>kafka-broker-03.internal.example.com</strong><br><span class="muted">certificate · tls-scan</span>
+  
+  <br><a href="/dashboard/provenance/nhi-011">provenance</a></td>
+  <td>medium</td>
+  <td>2024-09-05<br><span class="muted">808 days</span></td>
+  <td><span class="flag">orphan-for-808d</span> </td>
+  <td>
+  
+    <strong>Sofia Reyes</strong> (Platform)<br>
+    confidence 92/100 · rule: san_app_map
+    <ul class="evidence"><li>SAN kafka-broker-03.internal.example.com names app keyword &#39;kafka&#39;</li><li>app-owner map: &#39;kafka&#39; -&gt; platform team</li></ul>
+  
+  </td>
+  <td>
+  
+    <form method="post" action="/dashboard/assign">
+      <input type="hidden" name="identity_id" value="nhi-011">
+      <input type="hidden" name="owner_id" value="own-03">
+      <input type="text" name="approved_by" placeholder="your name" required>
+      <button type="submit">Approve</button>
+    </form>
+    <form method="post" action="/dashboard/reject" style="margin-top:0.3rem">
+      <input type="hidden" name="identity_id" value="nhi-011">
+      <input type="hidden" name="owner_id" value="own-03">
+      <input type="text" name="rejected_by" placeholder="your name" required>
+      <button type="submit">Reject</button>
+    </form>
+  
+  </td>
+</tr>
+
+<tr>
+  <td><strong>unknown-host-10-4-22-18.internal.example.com</strong><br><span class="muted">certificate · tls-scan</span>
+  
+  <br><a href="/dashboard/provenance/nhi-012">provenance</a></td>
+  <td>high</td>
+  <td>2024-05-16<br><span class="muted">920 days</span></td>
+  <td><span class="flag">orphan-high-privilege</span> <span class="flag">orphan-for-920d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>ci-runner-07.internal.example.com</strong><br><span class="muted">certificate · tls-scan</span>
+  
+  <br><a href="/dashboard/provenance/nhi-015">provenance</a></td>
+  <td>medium</td>
+  <td>2025-12-01<br><span class="muted">356 days</span></td>
+  <td><span class="flag">orphan-for-356d</span> </td>
+  <td>
+  
+    <strong>Sofia Reyes</strong> (Platform)<br>
+    confidence 92/100 · rule: san_app_map
+    <ul class="evidence"><li>SAN ci-runner-07.internal.example.com names app keyword &#39;ci&#39;</li><li>app-owner map: &#39;ci&#39; -&gt; platform team</li></ul>
+  
+  </td>
+  <td>
+  
+    <form method="post" action="/dashboard/assign">
+      <input type="hidden" name="identity_id" value="nhi-015">
+      <input type="hidden" name="owner_id" value="own-03">
+      <input type="text" name="approved_by" placeholder="your name" required>
+      <button type="submit">Approve</button>
+    </form>
+    <form method="post" action="/dashboard/reject" style="margin-top:0.3rem">
+      <input type="hidden" name="identity_id" value="nhi-015">
+      <input type="hidden" name="owner_id" value="own-03">
+      <input type="text" name="rejected_by" placeholder="your name" required>
+      <button type="submit">Reject</button>
+    </form>
+  
+  </td>
+</tr>
+
+<tr>
+  <td><strong>svc-legacy-reports</strong><br><span class="muted">service_account · aws-iam</span>
+  
+  </td>
+  <td>medium</td>
+  <td>2023-08-21<br><span class="muted">1189 days</span></td>
+  <td><span class="flag">orphan-for-1189d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>svc-batch-nightly</strong><br><span class="muted">service_account · k8s</span>
+  
+  </td>
+  <td>medium</td>
+  <td>2024-01-30<br><span class="muted">1027 days</span></td>
+  <td><span class="flag">never-used</span> <span class="flag">orphan-for-1027d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>svc-temp-migration-2024</strong><br><span class="muted">service_account · aws-iam</span>
+  
+  </td>
+  <td>high</td>
+  <td>2024-05-02<br><span class="muted">934 days</span></td>
+  <td><span class="flag">orphan-high-privilege</span> <span class="flag">orphan-for-934d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>svc-support-exports</strong><br><span class="muted">service_account · k8s</span>
+  
+  </td>
+  <td>low</td>
+  <td>2025-06-18<br><span class="muted">522 days</span></td>
+  <td><span class="flag">orphan-for-522d</span> </td>
+  <td>
+  
+    <strong>Tom Becker</strong> (Support)<br>
+    confidence 75/100 · rule: naming
+    <ul class="evidence"><li>name follows the svc-support-* convention</li><li>convention prefix svc-support- is the support team</li></ul>
+  
+  </td>
+  <td>
+  
+    <form method="post" action="/dashboard/assign">
+      <input type="hidden" name="identity_id" value="nhi-026">
+      <input type="hidden" name="owner_id" value="own-08">
+      <input type="text" name="approved_by" placeholder="your name" required>
+      <button type="submit">Approve</button>
+    </form>
+    <form method="post" action="/dashboard/reject" style="margin-top:0.3rem">
+      <input type="hidden" name="identity_id" value="nhi-026">
+      <input type="hidden" name="owner_id" value="own-08">
+      <input type="text" name="rejected_by" placeholder="your name" required>
+      <button type="submit">Reject</button>
+    </form>
+  
+  </td>
+</tr>
+
+<tr>
+  <td><strong>svc-qa-loadtest</strong><br><span class="muted">service_account · k8s</span>
+  
+  </td>
+  <td>low</td>
+  <td>2025-03-08<br><span class="muted">624 days</span></td>
+  <td><span class="flag">never-used</span> <span class="flag">orphan-for-624d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>key-legacy-erp-sync</strong><br><span class="muted">api_key · aws-iam</span>
+  
+  </td>
+  <td>high</td>
+  <td>2023-10-19<br><span class="muted">1130 days</span></td>
+  <td><span class="flag">orphan-high-privilege</span> <span class="flag">orphan-for-1130d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>key-unknown-webhook</strong><br><span class="muted">api_key · aws-iam</span>
+  
+  </td>
+  <td>high</td>
+  <td>2024-04-26<br><span class="muted">940 days</span></td>
+  <td><span class="flag">orphan-high-privilege</span> <span class="flag">orphan-for-940d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>key-old-mapbox</strong><br><span class="muted">api_key · aws-iam</span>
+  
+  </td>
+  <td>low</td>
+  <td>2023-06-14<br><span class="muted">1257 days</span></td>
+  <td><span class="flag">never-used</span> <span class="flag">orphan-for-1257d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>key-partner-feed-x</strong><br><span class="muted">api_key · aws-iam</span>
+  
+  </td>
+  <td>medium</td>
+  <td>2025-11-02<br><span class="muted">385 days</span></td>
+  <td><span class="flag">orphan-for-385d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>key-analytics-export</strong><br><span class="muted">api_key · aws-iam</span>
+  
+  </td>
+  <td>low</td>
+  <td>2024-09-17<br><span class="muted">796 days</span></td>
+  <td><span class="flag">orphan-for-796d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>agent-experiment-x</strong><br><span class="muted">agent · agent-registry</span>
+  
+  </td>
+  <td>high</td>
+  <td>2026-09-01<br><span class="muted">82 days</span></td>
+  <td><span class="flag">orphan-high-privilege</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>agent-slack-helper</strong><br><span class="muted">agent · agent-registry</span>
+  
+  </td>
+  <td>medium</td>
+  <td>2026-09-19<br><span class="muted">64 days</span></td>
+  <td><span class="flag">never-used</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>agent-procurement-bot</strong><br><span class="muted">agent · agent-registry</span>
+  
+  </td>
+  <td>high</td>
+  <td>2026-10-05<br><span class="muted">48 days</span></td>
+  <td><span class="flag">orphan-high-privilege</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>agent-legacy-chat</strong><br><span class="muted">agent · agent-registry</span>
+  
+  </td>
+  <td>medium</td>
+  <td>2025-12-12<br><span class="muted">345 days</span></td>
+  <td><span class="flag">orphan-for-345d</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>mcp-orphan-1</strong><br><span class="muted">mcp_server · agent-registry</span>
+  
+  </td>
+  <td>high</td>
+  <td>2026-09-12<br><span class="muted">71 days</span></td>
+  <td><span class="flag">orphan-high-privilege</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>mcp-orphan-2</strong><br><span class="muted">mcp_server · agent-registry</span>
+  
+  </td>
+  <td>medium</td>
+  <td>2026-10-01<br><span class="muted">52 days</span></td>
+  <td><span class="flag">never-used</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>mcp-orphan-3</strong><br><span class="muted">mcp_server · agent-registry</span>
+  
+  </td>
+  <td>low</td>
+  <td>2026-10-19<br><span class="muted">34 days</span></td>
+  <td></td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+<tr>
+  <td><strong>mcp-orphan-4</strong><br><span class="muted">mcp_server · agent-registry</span>
+  
+  </td>
+  <td>critical</td>
+  <td>2026-10-26<br><span class="muted">27 days</span></td>
+  <td><span class="flag">orphan-high-privilege</span> </td>
+  <td>
+  
+    <span class="muted">no rule matched — manual investigation</span>
+  
+  </td>
+  <td>
+  <span class="muted">—</span>
+  </td>
+</tr>
+
+</table>
+
+<h2>Owners</h2>
+<table>
+<tr><th>Owner</th><th>Team</th><th>Identities</th><th></th></tr>
+
+<tr><td>Lena Fischer</td><td>Checkout</td><td>4</td>
+    <td><a href="/dashboard/review/own-05">review page</a></td></tr>
+
+<tr><td>Arjun Mehta</td><td>Data</td><td>6</td>
+    <td><a href="/dashboard/review/own-04">review page</a></td></tr>
+
+<tr><td>Daniel Kim</td><td>Identity</td><td>4</td>
+    <td><a href="/dashboard/review/own-02">review page</a></td></tr>
+
+<tr><td>Grace Liu</td><td>Mobile</td><td>2</td>
+    <td><a href="/dashboard/review/own-07">review page</a></td></tr>
+
+<tr><td>Priya Nair</td><td>Payments</td><td>4</td>
+    <td><a href="/dashboard/review/own-01">review page</a></td></tr>
+
+<tr><td>Sofia Reyes</td><td>Platform</td><td>6</td>
+    <td><a href="/dashboard/review/own-03">review page</a></td></tr>
+
+<tr><td>Omar Haddad</td><td>Risk</td><td>5</td>
+    <td><a href="/dashboard/review/own-06">review page</a></td></tr>
+
+<tr><td>Tom Becker</td><td>Support</td><td>5</td>
+    <td><a href="/dashboard/review/own-08">review page</a></td></tr>
+
+</table>
+</body></html>

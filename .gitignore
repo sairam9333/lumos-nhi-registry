@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+data/nhi.db
+DEMO_SCRIPT.md
+docs/outreach-drafts.md

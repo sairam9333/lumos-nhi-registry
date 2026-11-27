@@ -1,0 +1,24 @@
+<style>
+* { box-sizing: border-box; }
+.wrap { font-family: system-ui, sans-serif; color: var(--hatch-widget-text); max-width: 640px; margin: 0 auto; }
+h2 { font-size: 1.05rem; margin: 0.2rem 0 0.6rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.stat { background: var(--hatch-widget-surface); border: 1px solid var(--hatch-widget-border); border-radius: 10px; padding: 0.55rem 0.8rem; min-width: 96px; }
+.stat .n { font-size: 1.35rem; font-weight: 700; }
+.stat .l { color: var(--hatch-widget-muted); font-size: 0.78rem; }
+.row { background: var(--hatch-widget-surface); border: 1px solid var(--hatch-widget-border); border-radius: 10px; padding: 0.6rem 0.8rem; margin-bottom: 0.5rem; }
+.name { font-weight: 600; word-break: break-all; }
+.meta { color: var(--hatch-widget-muted); font-size: 0.82rem; }
+.flags { color: var(--hatch-widget-accent); font-size: 0.8rem; margin-top: 0.2rem; }
+.sugg { font-size: 0.85rem; margin-top: 0.3rem; }
+.sugg.none { color: var(--hatch-widget-muted); }
+.owners { color: var(--hatch-widget-muted); font-size: 0.85rem; line-height: 1.5; }
+</style>
+<div class="wrap">
+<h2>NHI Registry — dashboard preview</h2>
+<div class="stats"><div class="stat"><div class="n">60</div><div class="l">identities</div></div><div class="stat"><div class="n">24</div><div class="l">orphaned</div></div><div class="stat"><div class="n">36</div><div class="l">owned</div></div><div class="stat"><div class="n">15</div><div class="l">certificates</div></div><div class="stat"><div class="n">11</div><div class="l">agents</div></div><div class="stat"><div class="n">10</div><div class="l">MCP servers</div></div></div>
+<h2>Orphan queue — first 10 of 24</h2>
+<div class="row"><div class="name">legacy-billing.internal.example.com</div><div class="meta">certificate · high privilege</div><div class="flags">orphan-high-privilege · cert-expires-in-12d</div><div class="sugg none">No suggestion — manual investigation</div></div><div class="row"><div class="name">old-vpn-gateway.internal.example.com</div><div class="meta">certificate · critical privilege</div><div class="flags">orphan-high-privilege · never-used · cert-expires-in-27d</div><div class="sugg none">No suggestion — manual investigation</div></div><div class="row"><div class="name">staging-metrics.internal.example.com</div><div class="meta">certificate · low privilege</div><div class="sugg none">No suggestion — manual investigation</div></div><div class="row"><div class="name">kafka-broker-03.internal.example.com</div><div class="meta">certificate · medium privilege</div><div class="sugg none">No suggestion — manual investigation</div></div><div class="row"><div class="name">unknown-host-10-4-22-18.internal.example.com</div><div class="meta">certificate · high privilege</div><div class="flags">orphan-high-privilege</div><div class="sugg none">No suggestion — manual investigation</div></div><div class="row"><div class="name">ci-runner-07.internal.example.com</div><div class="meta">certificate · medium privilege</div><div class="sugg none">No suggestion — manual investigation</div></div><div class="row"><div class="name">svc-legacy-reports</div><div class="meta">service_account · medium privilege</div><div class="sugg none">No suggestion — manual investigation</div></div><div class="row"><div class="name">svc-batch-nightly</div><div class="meta">service_account · medium privilege</div><div class="flags">never-used</div><div class="sugg none">No suggestion — manual investigation</div></div><div class="row"><div class="name">svc-temp-migration-2024</div><div class="meta">service_account · high privilege</div><div class="flags">orphan-high-privilege</div><div class="sugg none">No suggestion — manual investigation</div></div><div class="row"><div class="name">svc-support-exports</div><div class="meta">service_account · low privilege</div><div class="sugg none">No suggestion — manual investigation</div></div>
+<h2>Owners</h2>
+<div class="owners">Lena Fischer (Checkout), Arjun Mehta (Data), Daniel Kim (Identity), Grace Liu (Mobile), Priya Nair (Payments), Sofia Reyes (Platform), Omar Haddad (Risk), Tom Becker (Support)</div>
+</div>
